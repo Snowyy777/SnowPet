@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffdf8">
+  <meta name="description" content="Happy Paws, uma demonstração de pet shop da SnowDev. Explore produtos e simule o agendamento de banho e tosa para cães e gatos.">
+  <title>Happy Paws | Pet shop e banho e tosa • Demonstração</title>
+  <link rel="icon" href="assets/pata.svg">
+  <link rel="preload" as="font" href="assets/fredoka.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="inicio">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="basket" viewBox="0 0 24 24"><path d="m2 10 2 10q0 1 2 1h12q2 0 2-1l2-10ZM7 10l3-7m7 7-3-7M9 14v3m6-3v3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 2 5-4"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="dog" viewBox="0 0 24 24"><path d="M7 5q5-2 10 0l3-2q4 4 1 10h-2q0 8-7 8t-7-8H3Q0 7 4 3ZM7 5l-2 8m12-8 2 8M10 15h4l-2 2Z"/><path d="M9 11h.1m5.9 0h.1" stroke-width="2.5"/></symbol>
+    <symbol id="cat" viewBox="0 0 24 24"><path d="M4 10V3l5 3q3-1 6 0l5-3v7q6 11-8 11T4 10ZM1 14l5 1m12 0 5-1m-12 2h2"/><path d="M9 12h.1m5.9 0h.1" stroke-width="2.5"/></symbol>
+  </svg>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="assets/pata.svg" alt="" width="42" height="42">Happy Paws</a>
+      <button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+      <nav id="nav" aria-label="Principal">
+        <a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#servicos">Banho e tosa</a><a href="#loja">Nossa loja</a>
+      </nav>
+      <button id="cart" class="btn" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#basket"/></svg><span>Carrinho</span> <b id="count">0</b><small class="sr"> itens</small></button>
+    </div>
+  </header>
+  <main id="principal">
+    <section class="hero">
+      <div class="wrap">
+        <div class="headline">
+          <p class="eyebrow">Pet shop · Banho e tosa</p>
+          <h1>Tudo pro seu<br>pet <em>ser feliz!<svg aria-hidden="true" viewBox="0 0 320 20" preserveAspectRatio="none"><path d="M3 17Q151-5 315 12" /></svg></em></h1>
+          <p>Produtos, banho e tosa para cães e gatos. Aqui, o carinho vem junto com cada cuidado.</p>
+          <div class="ctas">
+            <a class="btn" href="#produtos">Ver produtos <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button class="btn outline" data-book=""><svg aria-hidden="true"><use href="#cal"/></svg>Agendar banho</button>
+          </div>
+        </div>
+        <div class="portrait">
+          <img class="dog" fetchpriority="high" width="1120" height="1680" src="assets/amigo.webp" alt="Cachorro de suéter amarelo com a língua de fora">
+          <img class="cat" src="assets/gatinha.webp" width="560" height="560" alt="Gato laranja e branco lambendo o focinho">
+          <svg class="scribbles" viewBox="0 0 500 420" aria-hidden="true">
+            <path stroke="#ff764f" d="M18 95 1 80m32-2L22 51m32 9L52 38"/>
+            <path stroke="#603bcd" d="M431 112c-62-8-56-68-17-37 11-50 70-18 17 37Z"/>
+            <path stroke="#fff" d="M105 317l-5 18-17 4 17 4 5 18 5-18 17-4-17-4Z"/>
+            <path stroke="#603bcd" d="M462 245l22-11m-17 31h26m-32 17 15 11"/>
+          </svg>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15Q100-6 200 15T400 15T600 15T800 15T1000 15T1200 15V36H0Z"/></svg>
+    </section>
+    <section id="produtos" class="wrap section">
+      <div class="heading">
+        <h2>Produtos pro seu pet</h2>
+        <div class="filter" role="group" aria-label="Categoria de produtos">
+          <button data-filter="Todos" aria-pressed="true">Todos</button>
+          <button data-filter="Cães" aria-pressed="false"><svg aria-hidden="true"><use href="#dog"/></svg>Cães</button>
+          <button data-filter="Gatos" aria-pressed="false"><svg aria-hidden="true"><use href="#cat"/></svg>Gatos</button>
+        </div>
+      </div>
+      <p id="notice" role="status" class="sr"></p>
+      <div id="catalog"></div>
+    </section>
+    <section id="servicos" class="wrap section">
+      <div class="spa">
+        <img loading="lazy" src="assets/banho.webp" width="820" height="1230" alt="Cão espiando por cima da banheira">
+        <div>
+          <p class="eyebrow">Spa Happy Paws</p>
+          <h2>Banho e tosa</h2>
+          <p>Escolha um serviço para conferir valores e horários por porte. O agendamento é uma simulação.</p>
+          <div id="services"></div>
+        </div>
+      </div>
+    </section>
+    <section id="loja" class="wrap section">
+      <h2>Nossa loja</h2>
+      <div class="about">
+        <div><h3>Happy Paws</h3><p>Um pet shop fictício com produtos e espaço de cuidados para cães e gatos.</p></div>
+        <div><h3>Horário de atendimento</h3><p>Segunda a sábado, das 9h às 18h.<br>Fechado aos domingos.</p></div>
+        <div><h3>Demonstração SnowDev</h3><p>Produtos, preços e horários ilustrativos. Nenhuma reserva, venda ou cobrança é realizada.</p></div>
+      </div>
+    </section>
+    <noscript>Ative o JavaScript para ver o catálogo e simular o agendamento.</noscript>
+  </main>
+  <footer><div class="wrap bar"><a class="brand" href="#inicio"><img src="assets/pata.svg" alt="" width="36" height="36">Happy Paws</a><span>SnowDev · Demonstração</span></div></footer>
+  <dialog aria-labelledby="title">
+    <div class="dialog-head"><h2 id="title" tabindex="-1"></h2><button aria-label="Fechar" id="close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <div id="content"></div>
+    <small>Modo demonstração · Sem pedidos ou reservas reais</small>
+  </dialog>
+</body>
+</html>
